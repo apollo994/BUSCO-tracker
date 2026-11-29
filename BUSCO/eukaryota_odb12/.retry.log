@@ -1,1 +1,2 @@
 annotation_id	run_at	step
+55ba2b570d6d6074f158e980686ae081	2026-11-29 19:58:20	FASTA index file /tmp/tmp.17jVrboBXt/input.fna.fai created. Warning: couldn't find fasta record for 'SUPER_21'! Error: no genomic sequence available (check -g option!).
