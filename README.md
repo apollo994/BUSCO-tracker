@@ -5,12 +5,12 @@ See all results [here](BUSCO/eukaryota_odb12/BUSCO.tsv).
 
 ## Status
 
-**Last updated:** 2026-12-06T19:58:58Z
+**Last updated:** 2026-12-14T03:19:41Z
 
 | Metric | Count | Percentage |
 |--------|-------|------------|
-| **Total annotations** | 19436 | 100% |
-| **Has BUSCO values** | 19042 | 98.0% |
+| **Total annotations** | 19457 | 100% |
+| **Has BUSCO values** | 19063 | 98.0% |
 | **Pending/Retry** | 0 | 0.0% |
 | **Given up** | 394 | 2.0% |
 
