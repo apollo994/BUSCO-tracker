@@ -1,1 +1,9 @@
 annotation_id	run_at	step
+00435a8cb706b0f2b74e95b6bba34aa4	2026-12-20 16:46:32	FASTA index file /tmp/tmp.TvnBneZCsp/input.fna.fai created. Warning: couldn't find fasta record for '000000F'! Error: no genomic sequence available (check -g option!).
+286c56ab6a0513fbf477d33a85a5d55d	2026-12-20 16:48:04	FASTA index file /tmp/tmp.MKjTg3UWkV/input.fna.fai created. Warning: couldn't find fasta record for '000000F'! Error: no genomic sequence available (check -g option!).
+70f750826843733615fae2e7b5fb5150	2026-12-20 16:48:36	FASTA index file /tmp/tmp.3GPmUAVYj7/input.fna.fai created. Warning: couldn't find fasta record for '00001'! Error: no genomic sequence available (check -g option!).
+7a9a56566755da3605148492c362a285	2026-12-20 16:48:10	URL error downloading https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/120/764/GCA_062120764.1_ASM62120764v1/GCA_062120764.1_ASM62120764v1_genomic.gff.gz: [Errno 101] Network is unreachable
+89262e15c5a2bda7df92e85a75f6211a	2026-12-20 16:48:10	URL error downloading https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/120/762/GCA_062120762.1_ASM62120762v1/GCA_062120762.1_ASM62120762v1_genomic.gff.gz: [Errno 101] Network is unreachable
+963685156b0084b91cd1f2750a6f03e5	2026-12-20 16:48:10	URL error downloading https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/113/356/GCA_062113356.1_ASM62113356v1/GCA_062113356.1_ASM62113356v1_genomic.gff.gz: [Errno 101] Network is unreachable
+b003fbcf98d744a14ebe147f9221f1ae	2026-12-20 16:48:14	URL error downloading https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/873/275/GCA_002873275.1_ASM287327v1/GCA_002873275.1_ASM287327v1_genomic.fna.gz: [Errno 101] Network is unreachable
+e588e9e2509fca95f06b3fa1ed5272dd	2026-12-20 16:48:14	URL error downloading https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/114/592/GCA_062114592.1_ASM62114592v1/GCA_062114592.1_ASM62114592v1_genomic.gff.gz: [Errno 101] Network is unreachable
