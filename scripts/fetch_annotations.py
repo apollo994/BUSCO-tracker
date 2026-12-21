@@ -28,93 +28,41 @@ def fetch_json(url):
         return None
 
 
-def fetch_all_assemblies():
-    """Fetch all assemblies and build a lookup dictionary."""
-    logger.info("Fetching all assemblies from API...")
-    
-    assemblies_dict = {}
-    offset = 0
+def fetch_all(api_url, name):
+    """Fetch every page of an API listing. Exits if the listing is incomplete:
+    cleanup_stale.py deletes results for annotations missing from the TSV."""
+    items = []
     limit = 1000
-    
+
     while True:
-        url = f"{ASSEMBLIES_API}?offset={offset}&limit={limit}"
-        logger.info(f"Fetching assemblies page with offset={offset}, limit={limit}")
-        data = fetch_json(url)
-        
+        data = fetch_json(f"{api_url}?offset={len(items)}&limit={limit}")
         if not data:
-            logger.error("Failed to fetch assemblies data")
+            logger.error(f"Failed to fetch {name} data")
+            sys.exit(1)
+
+        items.extend(data['results'])
+        total = data['total']
+        logger.info(f"Fetched {len(items)}/{total} {name}")
+
+        if len(items) >= total:
             break
-        
-        results = data.get('results', [])
-        if not results:
-            break
-        
-        # Build dictionary mapping assembly_accession to download_url
-        for assembly in results:
-            accession = assembly.get('assembly_accession', '')
-            download_url = assembly.get('download_url', '')
-            if accession:
-                assemblies_dict[accession] = download_url
-        
-        total = data.get('total', 0)
-        logger.info(f"Fetched {len(results)} assemblies (total so far: {len(assemblies_dict)}/{total})")
-        
-        # Check if we've fetched all assemblies
-        if len(assemblies_dict) >= total:
-            break
-        
-        offset += limit
-    
-    logger.info(f"Built assembly lookup dictionary with {len(assemblies_dict)} entries")
-    return assemblies_dict
+        if not data['results']:
+            logger.error(f"Got only {len(items)} of {total} {name}")
+            sys.exit(1)
+
+    if not items:
+        logger.error(f"No {name} found in API response")
+        sys.exit(1)
+    return items
 
 
 def main():
     """Main function to fetch annotations and generate TSV."""
-    # First, fetch all assemblies and build lookup dictionary
-    assemblies_dict = fetch_all_assemblies()
-    
-    if not assemblies_dict:
-        logger.error("No assemblies found, cannot proceed")
-        sys.exit(1)
-    
-    # Now fetch all annotations
-    logger.info("Fetching annotations from API...")
-    
-    all_annotations = []
-    offset = 0
-    limit = 1000  # Use maximum limit for faster fetching
-    
-    while True:
-        url = f"{ANNOTATIONS_API}?offset={offset}&limit={limit}"
-        logger.info(f"Fetching annotations page with offset={offset}, limit={limit}")
-        data = fetch_json(url)
-        
-        if not data:
-            logger.error("Failed to fetch annotations data")
-            sys.exit(1)
-        
-        results = data.get('results', [])
-        if not results:
-            break
-        
-        all_annotations.extend(results)
-        total = data.get('total', 0)
-        
-        logger.info(f"Fetched {len(results)} annotations (total so far: {len(all_annotations)}/{total})")
-        
-        # Check if we've fetched all annotations
-        if len(all_annotations) >= total:
-            break
-        
-        offset += limit
-    
-    if not all_annotations:
-        logger.error("No annotations found in API response")
-        sys.exit(1)
-    
-    logger.info(f"Found total of {len(all_annotations)} annotations")
-    
+    assemblies_dict = {a.get('assembly_accession', ''): a.get('download_url', '')
+                       for a in fetch_all(ASSEMBLIES_API, 'assemblies')
+                       if a.get('assembly_accession')}
+    all_annotations = fetch_all(ANNOTATIONS_API, 'annotations')
+
     # Generate TSV
     output_file = "annotations.tsv"
     with open(output_file, 'w', newline='') as tsvfile:

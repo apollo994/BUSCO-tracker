@@ -3,7 +3,8 @@
 #
 # Usage: awk -f clean_gff.awk annotation.gff3 > clean.gff3
 #
-# - Drops features on MT/chrM and features with '?' strand
+# - Drops features on MT/chrM or any circular sequence (organelles: their genes
+#   can run past the sequence end, which stops gffread) and with '?' strand
 # - TOGA2: escapes commas in column 9. TOGA2 transcript IDs contain commas
 #   (e.g. ...#2269,8703$1), which GFF3 reads as multiple parents and which
 #   crash gffread
@@ -13,13 +14,16 @@
 # - Drops CDS attached directly to a pseudogene. Some GenBank GFFs also give
 #   such pseudogenes an mRNA, and the mix crashes gffread
 #
-# Assumes gene and pseudogene lines precede their CDS lines, as in NCBI GFFs.
+# Assumes region lines come first on their sequence, and gene and pseudogene
+# lines precede their CDS lines, as in NCBI GFFs.
 
 BEGIN { FS = OFS = "\t" }
 
 /^#/ { print; next }
 
-$1 == "MT" || $1 == "chrM" || $7 == "?" { next }
+$3 == "region" && $9 ~ /(^|;)Is_circular=true(;|$)/ { circular[$1] = 1 }
+
+$1 == "MT" || $1 == "chrM" || $7 == "?" || ($1 in circular) { next }
 
 $2 == "TOGA2" { gsub(/,/, "%2C", $9) }
 

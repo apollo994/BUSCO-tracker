@@ -18,9 +18,11 @@ import csv
 import logging
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime
@@ -33,31 +35,37 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# urlretrieve has no timeout argument; without one a stalled server blocks the job
+socket.setdefaulttimeout(60)
 
-def download_file(url, dest_path):
+
+def download_file(url, dest_path, attempts=3):
     """
-    Download a file from a URL to dest_path.
+    Download a file from a URL to dest_path, retrying anything but a 404.
 
     Returns:
         tuple: (success: bool, error_message: str)
     """
-    logger.info(f"Downloading {url} -> {dest_path}")
-    try:
-        urllib.request.urlretrieve(url, dest_path)
-        logger.info(f"Download complete: {dest_path}")
-        return True, "NA"
-    except urllib.error.HTTPError as e:
-        msg = f"HTTP {e.code} downloading {url}: {e.reason}"
-        logger.error(msg)
-        return False, msg
-    except urllib.error.URLError as e:
-        msg = f"URL error downloading {url}: {e.reason}"
-        logger.error(msg)
-        return False, msg
-    except Exception as e:
-        msg = f"Unexpected error downloading {url}: {e}"
-        logger.error(msg)
-        return False, msg
+    for attempt in range(1, attempts + 1):
+        logger.info(f"Downloading {url} -> {dest_path} (attempt {attempt}/{attempts})")
+        try:
+            urllib.request.urlretrieve(url, dest_path)
+            logger.info(f"Download complete: {dest_path}")
+            return True, "NA"
+        except urllib.error.HTTPError as e:
+            msg = f"HTTP {e.code} downloading {url}: {e.reason}"
+            logger.error(msg)
+            if e.code == 404:
+                break
+        except urllib.error.URLError as e:
+            msg = f"URL error downloading {url}: {e.reason}"
+            logger.error(msg)
+        except Exception as e:
+            msg = f"Unexpected error downloading {url}: {e}"
+            logger.error(msg)
+        if attempt < attempts:
+            time.sleep(30 * attempt)
+    return False, msg
 
 
 def run_shell_script(script_path, args, step_name):
