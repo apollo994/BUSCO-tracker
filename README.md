@@ -5,14 +5,14 @@ See all results [here](BUSCO/eukaryota_odb12/BUSCO.tsv).
 
 ## Status
 
-**Last updated:** 2026-12-20T16:56:07Z
+**Last updated:** 2026-12-21T22:15:32Z
 
 | Metric | Count | Percentage |
 |--------|-------|------------|
 | **Total annotations** | 19483 | 100% |
-| **Has BUSCO values** | 19085 | 98.0% |
-| **Pending/Retry** | 4 | 0.0% |
-| **Given up** | 394 | 2.0% |
+| **Has BUSCO values** | 18669 | 95.8% |
+| **Pending/Retry** | 479 | 2.5% |
+| **Given up** | 335 | 1.7% |
 
 ![BUSCO eukaryota results](assets/figures/BUSCO_euk_1k.png)
 *Busco values for 1k randomly sampled annotations. Completness is based on eukaryotic BUSCO genes (129). Quality value thresholds are arbitrary*
