@@ -1,1 +1,3 @@
 annotation_id	run_at	step
+33bb81279546b20b7d1ae2a84e7b439e	2026-12-27 17:48:28	URL error downloading https://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/965/601/325/1/ensembl/2026_08/geneset/genes.gff3.gz: [Errno 111] Connection refused
+778542f70d073ebd507ffd9e40fde8fa	2026-12-27 17:48:30	FASTA index file /tmp/tmp.xPVkn2woGY/input.fna.fai created. Warning: couldn't find fasta record for '01'! Error: no genomic sequence available (check -g option!).
